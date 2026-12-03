@@ -67,9 +67,14 @@ export function evaluateAvailability(
     return reject('Start time must be strictly after the current time.', 'in-the-past');
   }
 
-  // AC2: duration over 120
+  // AC2: duration over 120 (Issue #1: state the excess and the latest allowed end)
   if (end - start > MAX_DURATION) {
-    return reject(`Booking duration cannot exceed ${MAX_DURATION} minutes (2 hours).`, 'over-limit');
+    const excess = end - start - MAX_DURATION;
+    return reject(
+      `Too long: ${end - start} minutes requested, ${MAX_DURATION} allowed. ` +
+        `Shorten it by ${excess} minute${excess === 1 ? '' : 's'} - with this start, end at ${formatTime(start + MAX_DURATION)} at the latest.`,
+      'over-limit',
+    );
   }
 
   // AC4: overlap with existing bookings (touching endpoints allowed)
