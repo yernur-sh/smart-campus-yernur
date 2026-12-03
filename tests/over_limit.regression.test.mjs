@@ -30,7 +30,7 @@ describe('Issue #2 - duration limit', () => {
     assert.equal(res.code, 'over-limit');
     assert.equal(res.available, false);
     assert.match(res.reason, /Too long: 121 minutes requested, 120 allowed/);
-    assert.match(res.reason, /Shorten it by 1 minute/);
+    assert.match(res.reason, /Shorten it by 1 minute -/); // singular, not "1 minutes"
     assert.match(res.reason, /end at 3:00 PM at the latest/);
   });
 
